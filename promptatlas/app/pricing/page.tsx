@@ -1,0 +1,4 @@
+import Link from "next/link";
+export const metadata={title:"Pricing | PromptAtlas"};
+const plans=[["Free","€0",["Selected prompts and guides","Selected AI tools","Limited favorites (coming later)"],"Try demo signup"],["Premium","€3.99/month",["Full prompt library and guides","Full AI tools directory","Unlimited favorites (coming later)"],"Demo: try Premium signup"]] as const;
+export default function Page(){return <><h1 className="text-4xl">Pricing</h1><p className="my-4 text-muted">Demonstration: no payment is taken and no subscription is created.</p><div className="grid max-w-3xl gap-4 sm:grid-cols-2">{plans.map(([n,price,f,b])=><section key={n} className="card"><h2 className="text-xl">{n}</h2><p className="my-3 text-3xl font-extrabold">{price}</p><ul className="mb-6 list-disc pl-5">{f.map(x=><li key={x}>{x}</li>)}</ul><Link className="btn" href="/signup">{b}</Link></section>)}</div></>}

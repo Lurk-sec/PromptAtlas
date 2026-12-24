@@ -1,0 +1,5 @@
+import Library from "@/components/Library";
+import {prompts,categories} from "@/lib/data";
+export const metadata={title:"Prompts | PromptAtlas"};
+export default async function Page({searchParams}:{searchParams:Promise<{category?:string}>}){const {category}=await searchParams;
+return <><h1 className="mb-6 text-4xl">Prompt library</h1><Library key={category} initial={category} categories={categories} items={prompts.map(({text,...p})=>p)}/></>}

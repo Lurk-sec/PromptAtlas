@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@theme{--color-blue:#315CEB;--color-navy:#17233D;--color-mist:#F5F7FC;--color-muted:#64748B;--font-sans:"Manrope Variable",system-ui,sans-serif}
+@layer base{body{@apply bg-mist text-navy font-sans antialiased}h1,h2,h3{@apply font-extrabold tracking-tight}:focus-visible{outline:3px solid var(--color-blue);outline-offset:2px}}
+@layer components{.wrap{@apply mx-auto max-w-6xl px-5}.card{@apply rounded-2xl bg-white p-6 shadow-sm ring-1 ring-navy/5}.btn{@apply inline-flex items-center justify-center gap-2 rounded-xl bg-blue px-5 py-3 font-bold text-white hover:bg-navy}.grid3{@apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3}.field{@apply w-full rounded-xl border border-navy/15 bg-white px-4 py-3}}
