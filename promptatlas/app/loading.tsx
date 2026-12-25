@@ -1,0 +1,1 @@
+export default function L(){return <p role="status" className="py-20 text-center font-bold"><span className="mr-3 inline-block h-5 w-5 animate-spin rounded-full border-2 border-violet border-t-transparent align-middle"/>Chargement…</p>}

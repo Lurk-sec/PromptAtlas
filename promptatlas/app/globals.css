@@ -1,19 +1,28 @@
 @import "tailwindcss";
-@theme{--color-pine:#0B4F3A;--color-amber:#F2A93B;--color-navy:#10261F;--color-mist:#F2F5F1;--color-muted:#52665E;--font-sans:"Manrope Variable",system-ui,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1)}
-@layer base{body{@apply bg-mist text-navy font-sans antialiased}h1,h2,h3{@apply font-extrabold tracking-tight;text-wrap:balance}:focus-visible{outline:3px solid var(--color-amber);outline-offset:2px}}
+@theme{--color-violet:#47348A;--color-electric:#5F49B8;--color-ink:#171829;--color-paper:#F8F8FA;--color-muted:#51556A;--color-ice:#BCDCEF;--color-glacier:#E8F2F8;--color-lilac:#E7E3F4;--color-mint:#DDEEF3;--color-orange:#F6D3C2;--color-gold:#F2D58E;--font-sans:"Manrope Variable",system-ui,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1)}
+@layer base{body{@apply bg-paper text-ink font-sans antialiased;line-height:1.65;font-variant-numeric:tabular-nums}h1,h2,h3{@apply font-extrabold;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}:focus-visible{outline:3px solid var(--color-electric);outline-offset:3px}}
 @layer components{
-.wrap{@apply mx-auto max-w-6xl px-5}
-.card{@apply rounded-2xl border border-pine/15 bg-white p-6}
-a.card{transition:transform .2s var(--ease-out),border-color .2s,box-shadow .2s}
-.btn{@apply inline-flex items-center justify-center gap-2 rounded-full bg-pine px-6 py-3 font-bold text-white;transition:transform .16s var(--ease-out),background-color .2s}
+.wrap{@apply mx-auto max-w-6xl px-5 sm:px-8}
+.card{@apply rounded-2xl border border-ink/10 bg-white p-6 sm:p-7;box-shadow:0 1px 3px rgb(23 24 41/.06)}
+a.card{transition:transform .2s var(--ease-out),box-shadow .2s,border-color .2s}
+.btn{@apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-violet px-6 py-3 font-bold text-white;box-shadow:0 1px 2px rgb(23 24 41/.2);transition:transform .16s var(--ease-out),background-color .2s}
 .btn:active{transform:scale(.97)}
-.grid3{@apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3}
-.field{@apply w-full rounded-full border border-pine/25 bg-white px-5 py-3 text-navy}
-.link{@apply bg-no-repeat pb-1;background-image:linear-gradient(var(--color-amber),var(--color-amber));background-position:0 100%;background-size:0 3px;transition:background-size .25s var(--ease-out)}
+.grid3{@apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3}
+.field{@apply min-h-12 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink}
+.link{@apply transition-colors hover:text-electric}
+.night{@apply relative overflow-hidden rounded-3xl bg-ink text-white;background-image:linear-gradient(160deg,#171829 45%,#2A2350)}
 }
-@media (hover:hover){a.card:hover{transform:translateY(-4px);border-color:var(--color-pine);box-shadow:0 16px 30px -18px rgb(11 79 58/.45)}.link:hover{background-size:100% 3px}.btn:hover{background-color:var(--color-navy)}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media (hover:hover){a.card:hover{transform:translateY(-2px);border-color:rgb(71 52 138/.45);box-shadow:0 8px 24px -16px rgb(23 24 41/.3)}.btn:hover{background-color:var(--color-electric)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes flow{to{stroke-dashoffset:-48}}
 @media (prefers-reduced-motion:no-preference){
-.rise{animation:rise .6s var(--ease-out) both}
-@supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+.rise{animation:rise .55s var(--ease-out) both}.pop{animation:pop .4s var(--ease-out)}.shake{animation:shake .3s}
+.flow{stroke-dasharray:4 20;animation:flow 9s linear infinite}
+@supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
 }
+@keyframes drift{50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes zoomin{from{opacity:0;transform:scale(.85)}}
+@media (prefers-reduced-motion:no-preference){.drift{animation:drift 9s ease-in-out infinite}.zoomin{animation:zoomin .35s var(--ease-out)}}
+@media (prefers-reduced-motion:reduce){svg g{transition:none!important}}

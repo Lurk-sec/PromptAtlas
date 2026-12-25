@@ -1,0 +1,1 @@
+import Link from "next/link";export default function N(){return <div className="py-20 text-center"><h1 className="mb-6 text-3xl">Page introuvable</h1><Link className="btn" href="/">Retour à l’accueil</Link></div>}

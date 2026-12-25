@@ -1,0 +1,4 @@
+import {notFound} from "next/navigation";
+import Lesson from "@/components/Lesson";
+import {lessons} from "@/lib/lessons";
+export default async function Page({params}:{params:Promise<{id:string}>}){const {id}=await params;const l=lessons.find(x=>x.id===id);if(!l)notFound();return <div className="mx-auto max-w-2xl"><Lesson key={l.id} l={l}/></div>}

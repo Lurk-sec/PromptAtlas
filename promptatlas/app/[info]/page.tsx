@@ -1,9 +1,9 @@
 import {notFound} from "next/navigation";
 const pages:Record<string,[string,string[]]>={
-about:["About",["PromptAtlas is a small AI knowledge library for beginners, currently under construction.","It has no real accounts or payments yet, and its content is demonstration content."]],
-contact:["Contact",["A contact address has not been set up yet. It will be published here before the site opens to the public."]],
-privacy:["Privacy policy (draft)",["This demonstration has no database and does not send or store what you type in the login or signup forms.","The hosting service may keep technical logs. This draft must be completed before launch."]],
-terms:["Terms of service (draft)",["This is an unfinished demonstration. Nothing is for sale.","Check AI answers before relying on them. These terms must be completed before launch."]]};
+about:["À propos",["PromptAtlas est une plateforme d’apprentissage de l’IA en construction.","Elle n’a pas encore de vrais comptes ni de paiements."]],
+contact:["Contact",["L’adresse de contact sera publiée ici avant l’ouverture."]],
+privacy:["Confidentialité (brouillon)",["Aucune base de données : les formulaires ne sont ni envoyés ni enregistrés. Votre progression reste dans ce navigateur.","L’hébergeur peut conserver des journaux techniques. Texte à compléter avant le lancement."]],
+terms:["Conditions d’utilisation (brouillon)",["Démonstration inachevée. Rien n’est à vendre.","Vérifiez les réponses des IA. Conditions à compléter avant le lancement."]]};
 export const dynamicParams=false;
 export const generateStaticParams=()=>Object.keys(pages).map(info=>({info}));
 export default async function Page({params}:{params:Promise<{info:string}>}){const page=pages[(await params).info];if(!page)notFound();
