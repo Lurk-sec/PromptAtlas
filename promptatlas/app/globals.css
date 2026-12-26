@@ -26,3 +26,5 @@ a.card{transition:transform .2s var(--ease-out),box-shadow .2s,border-color .2s}
 @keyframes zoomin{from{opacity:0;transform:scale(.85)}}
 @media (prefers-reduced-motion:no-preference){.drift{animation:drift 9s ease-in-out infinite}.zoomin{animation:zoomin .35s var(--ease-out)}}
 @media (prefers-reduced-motion:reduce){svg g{transition:none!important}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){.fade{animation:fade .3s}}
